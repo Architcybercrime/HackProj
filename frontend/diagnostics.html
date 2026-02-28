@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. System Diagnostics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0f0f1e 100%);
+            color: #fff;
+            font-family: 'Rajdhani', monospace;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Orbitron', monospace;
+            color: #00d4ff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #00d4ff;
+            text-align: center;
+        }
+
+        .test-section {
+            background: rgba(15, 15, 30, 0.8);
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .test-section h2 {
+            color: #c9a84c;
+            margin-bottom: 15px;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 3px solid #00d4ff;
+            border-radius: 4px;
+        }
+
+        .test-label {
+            font-weight: 600;
+        }
+
+        .test-result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-badge.success {
+            background: #00ff00;
+            box-shadow: 0 0 8px #00ff00;
+        }
+
+        .status-badge.error {
+            background: #ff0000;
+            box-shadow: 0 0 8px #ff0000;
+        }
+
+        .status-badge.warning {
+            background: #ffaa00;
+            box-shadow: 0 0 8px #ffaa00;
+        }
+
+        .status-badge.loading {
+            background: #00d4ff;
+            box-shadow: 0 0 8px #00d4ff;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 12px;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #00d4ff, #00a8cc);
+            border: 1px solid #00d4ff;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Rajdhani', monospace;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            box-shadow: 0 0 20px #00d4ff;
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            background: #000;
+            border: 1px solid #00d4ff;
+            border-radius: 4px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 11px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .summary {
+            background: rgba(201, 168, 76, 0.1);
+            border: 2px solid #c9a84c;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .summary h3 {
+            color: #c9a84c;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Main Interface</a>
+        
+        <h1>⚙️ SYSTEM DIAGNOSTICS</h1>
+
+        <!-- Browser Capabilities -->
+        <div class="test-section">
+            <h2>🌐 Browser Capabilities</h2>
+            <div class="test-item">
+                <span class="test-label">Web Speech API (Mic)</span>
+                <span class="test-result">
+                    <span class="status-badge" id="speechStatus"></span>
+                    <span class="status-text" id="speechText">Checking...</span>
+                </span>
+            </div>
+            <div class="test-item">
+                <span class="test-label">Web Audio API</span>
+                <span class="test-result">
+                    <span class="status-badge" id="audioStatus"></span>
+                    <span class="status-text" id="audioText">Checking...</span>
+                </span>
+            </div>
+            <div class="test-item">
+                <span class="test-label">Microphone Permission</span>
+                <span class="test-result">
+                    <span class="status-badge" id="micPermStatus"></span>
+                    <span class="status-text" id="micPermText">Checking...</span>
+                </span>
+            </div>
+            <button class="button" onclick="testMicrophone()">Test Microphone</button>
+            <div class="output" id="micOutput"></div>
+        </div>
+
+        <!-- Backend Connectivity -->
+        <div class="test-section">
+            <h2>🔌 Backend Connectivity</h2>
+            <div class="test-item">
+                <span class="test-label">Backend Server</span>
+                <span class="test-result">
+                    <span class="status-badge" id="backendStatus"></span>
+                    <span class="status-text" id="backendText">Checking...</span>
+                </span>
+            </div>
+            <div class="test-item">
+                <span class="test-label">Chat Endpoint</span>
+                <span class="test-result">
+                    <span class="status-badge" id="chatStatus"></span>
+                    <span class="status-text" id="chatText">Checking...</span>
+                </span>
+            </div>
+            <div class="test-item">
+                <span class="test-label">TTS Endpoint</span>
+                <span class="test-result">
+                    <span class="status-badge" id="ttsStatus"></span>
+                    <span class="status-text" id="ttsText">Checking...</span>
+                </span>
+            </div>
+            <button class="button" onclick="testBackend()">Test Backend</button>
+            <div class="output" id="backendOutput"></div>
+        </div>
+
+        <!-- API Keys -->
+        <div class="test-section">
+            <h2>🔑 API Configuration</h2>
+            <p style="font-size: 12px; margin-bottom: 15px; opacity: 0.7;">
+                These tests check if your API keys are valid. They cannot display the keys themselves.
+            </p>
+            <button class="button" onclick="testAPIs()">Validate API Keys</button>
+            <div class="output" id="apiOutput"></div>
+        </div>
+
+        <!-- Connection Speed -->
+        <div class="test-section">
+            <h2>⚡ Connection Speed</h2>
+            <div class="test-item">
+                <span class="test-label">API Response Time</span>
+                <span class="test-result">
+                    <span class="status-text" id="speedText">Measuring...</span>
+                </span>
+            </div>
+            <button class="button" onclick="testSpeed()">Test Speed</button>
+            <div class="output" id="speedOutput"></div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary">
+            <h3>✅ System Status</h3>
+            <p id="summaryText">Run diagnostics to see your system status...</p>
+            <button class="button" onclick="runAllDiagnostics()" style="margin-top: 15px;">Run All Diagnostics</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let diagnosticResults = {};
+
+        // Check Browser Capabilities
+        async function checkCapabilities() {
+            // Speech Recognition
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const hasSpeech = !!SpeechRecognition;
+            setStatus('speechStatus', 'speechText', hasSpeech ? 'success' : 'error', 
+                hasSpeech ? 'Supported' : 'Not Supported');
+            diagnosticResults.speechRecognition = hasSpeech;
+
+            // Web Audio API
+            const hasAudio = !!(window.AudioContext || window.webkitAudioContext);
+            setStatus('audioStatus', 'audioText', hasAudio ? 'success' : 'error',
+                hasAudio ? 'Supported' : 'Not Supported');
+            diagnosticResults.audioAPI = hasAudio;
+
+            // Microphone Permission
+            try {
+                await navigator.mediaDevices.getUserMedia({ audio: true });
+                setStatus('micPermStatus', 'micPermText', 'success', 'Granted');
+                diagnosticResults.micPermission = true;
+            } catch (err) {
+                setStatus('micPermStatus', 'micPermText', 'error', 'Denied or Not Available');
+                diagnosticResults.micPermission = false;
+            }
+        }
+
+        // Test Backend
+        async function testBackend() {
+            const output = document.getElementById('backendOutput');
+            output.textContent = 'Testing backend connectivity...\n';
+
+            try {
+                const startTime = Date.now();
+                const response = await fetch(`${API_BASE}/health`);
+                const time = Date.now() - startTime;
+
+                if (response.ok) {
+                    const data = await response.json();
+                    setStatus('backendStatus', 'backendText', 'success', `Online (${time}ms)`);
+                    output.textContent += `✅ Backend is running\n`;
+                    output.textContent += `   Status: ${data.status}\n`;
+                    output.textContent += `   Service: ${data.service}\n`;
+                    output.textContent += `   Response Time: ${time}ms\n`;
+                    diagnosticResults.backend = true;
+                } else {
+                    setStatus('backendStatus', 'backendText', 'error', 'Error');
+                    output.textContent += `❌ Backend returned error\n`;
+                    diagnosticResults.backend = false;
+                }
+            } catch (err) {
+                setStatus('backendStatus', 'backendText', 'error', 'Offline');
+                output.textContent += `❌ Cannot connect to backend\n`;
+                output.textContent += `   Error: ${err.message}\n`;
+                output.textContent += `   Make sure server is running on port 5000\n`;
+                diagnosticResults.backend = false;
+            }
+
+            // Test Chat Endpoint
+            try {
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: 'Test', sessionId: 'test' })
+                });
+
+                if (response.ok || response.status === 400) {
+                    setStatus('chatStatus', 'chatText', 'success', 'Accessible');
+                    output.textContent += `✅ Chat endpoint is accessible\n`;
+                    diagnosticResults.chatEndpoint = true;
+                } else {
+                    setStatus('chatStatus', 'chatText', 'error', 'Error');
+                    output.textContent += `❌ Chat endpoint error: ${response.status}\n`;
+                    diagnosticResults.chatEndpoint = false;
+                }
+            } catch (err) {
+                setStatus('chatStatus', 'chatText', 'error', 'Unreachable');
+                output.textContent += `❌ Chat endpoint unreachable\n`;
+                diagnosticResults.chatEndpoint = false;
+            }
+
+            // Test TTS Endpoint
+            try {
+                const response = await fetch(`${API_BASE}/tts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: 'Test', language: 'en' })
+                });
+
+                if (response.ok || response.status === 400) {
+                    setStatus('ttsStatus', 'ttsText', 'success', 'Accessible');
+                    output.textContent += `✅ TTS endpoint is accessible\n`;
+                    diagnosticResults.ttsEndpoint = true;
+                } else if (response.status === 500) {
+                    setStatus('ttsStatus', 'ttsText', 'error', 'Error (API Key?)');
+                    output.textContent += `⚠️  TTS endpoint returned error (check API keys)\n`;
+                    diagnosticResults.ttsEndpoint = false;
+                } else {
+                    setStatus('ttsStatus', 'ttsText', 'error', 'Error');
+                    diagnosticResults.ttsEndpoint = false;
+                }
+            } catch (err) {
+                setStatus('ttsStatus', 'ttsText', 'error', 'Unreachable');
+                output.textContent += `❌ TTS endpoint unreachable\n`;
+                diagnosticResults.ttsEndpoint = false;
+            }
+        }
+
+        // Test APIs
+        async function testAPIs() {
+            const output = document.getElementById('apiOutput');
+            output.textContent = 'Testing API configurations...\n';
+
+            output.textContent += '\n📝 Testing OpenAI API...\n';
+            try {
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: 'ping', sessionId: 'test' })
+                });
+
+                if (response.ok) {
+                    output.textContent += '✅ OpenAI API appears to be configured correctly\n';
+                    diagnosticResults.openaiKey = true;
+                } else if (response.status === 500) {
+                    const data = await response.json();
+                    if (data.error && data.error.includes('API')) {
+                        output.textContent += '❌ OpenAI API key missing or invalid\n';
+                    } else {
+                        output.textContent += '❌ OpenAI error: ' + data.error + '\n';
+                    }
+                    diagnosticResults.openaiKey = false;
+                }
+            } catch (err) {
+                output.textContent += `❌ Cannot test OpenAI: ${err.message}\n`;
+                diagnosticResults.openaiKey = false;
+            }
+
+            output.textContent += '\n🔊 Testing ElevenLabs API...\n';
+            try {
+                const response = await fetch(`${API_BASE}/tts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: 'test', language: 'en' })
+                });
+
+                if (response.ok) {
+                    output.textContent += '✅ ElevenLabs API appears to be configured correctly\n';
+                    diagnosticResults.elevenlabsKey = true;
+                } else if (response.status === 500) {
+                    const data = await response.json();
+                    if (data.error && (data.error.includes('key') || data.error.includes('API'))) {
+                        output.textContent += '❌ ElevenLabs API key missing or invalid\n';
+                    } else {
+                        output.textContent += '❌ ElevenLabs error: ' + data.error + '\n';
+                    }
+                    diagnosticResults.elevenlabsKey = false;
+                }
+            } catch (err) {
+                output.textContent += `❌ Cannot test ElevenLabs: ${err.message}\n`;
+                diagnosticResults.elevenlabsKey = false;
+            }
+        }
+
+        // Test Speed
+        async function testSpeed() {
+            const output = document.getElementById('speedOutput');
+            const speedText = document.getElementById('speedText');
+
+            output.textContent = 'Measuring API response time...\n\n';
+
+            const times = [];
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const start = Date.now();
+                    await fetch(`${API_BASE}/health`);
+                    const time = Date.now() - start;
+                    times.push(time);
+                    output.textContent += `Request ${i + 1}: ${time}ms\n`;
+                } catch (err) {
+                    output.textContent += `Request ${i + 1}: Failed\n`;
+                }
+            }
+
+            if (times.length > 0) {
+                const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
+                const min = Math.min(...times);
+                const max = Math.max(...times);
+                output.textContent += `\nAverage: ${avg}ms\nMin: ${min}ms\nMax: ${max}ms\n`;
+                speedText.textContent = `${avg}ms`;
+
+                let quality = 'Excellent';
+                if (avg > 500) quality = 'Slow';
+                else if (avg > 200) quality = 'Good';
+
+                output.textContent += `\n⚡ Connection Quality: ${quality}`;
+            }
+        }
+
+        // Test Microphone
+        async function testMicrophone() {
+            const output = document.getElementById('micOutput');
+            output.textContent = 'Testing microphone...\n';
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                output.textContent += '✅ Microphone access granted\n';
+                output.textContent += 'Tracks: ' + stream.getTracks().length + '\n';
+                stream.getTracks().forEach(track => track.stop());
+
+                // Try speech recognition
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (SpeechRecognition) {
+                    output.textContent += '✅ Speech Recognition API available\n';
+                }
+            } catch (err) {
+                output.textContent += `❌ Microphone error: ${err.message}\n`;
+            }
+        }
+
+        // Helper function
+        function setStatus(statusId, textId, status, text) {
+            const badge = document.getElementById(statusId);
+            const textEl = document.getElementById(textId);
+            badge.className = `status-badge ${status}`;
+            textEl.textContent = text;
+        }
+
+        // Run all diagnostics
+        async function runAllDiagnostics() {
+            console.log('Running all diagnostics...');
+            await checkCapabilities();
+            await testBackend();
+            await testAPIs();
+            await testSpeed();
+            updateSummary();
+        }
+
+        // Update summary
+        function updateSummary() {
+            const summary = document.getElementById('summaryText');
+            const results = Object.keys(diagnosticResults).filter(k => diagnosticResults[k]).length;
+            const total = Object.keys(diagnosticResults).length;
+
+            if (total === 0) {
+                summary.textContent = 'Run diagnostics to see your system status...';
+            } else {
+                const percentage = Math.round((results / total) * 100);
+                summary.innerHTML = `<strong>${percentage}%</strong> of systems operational (${results}/${total})`;
+
+                if (percentage === 100) {
+                    summary.innerHTML += '<br>✅ All systems ready!';
+                } else if (percentage >= 75) {
+                    summary.innerHTML += '<br>⚠️ Check failed items above';
+                } else {
+                    summary.innerHTML += '<br>❌ Multiple systems down - check configuration';
+                }
+            }
+        }
+
+        // Run on load
+        window.addEventListener('load', () => {
+            checkCapabilities();
+        });
+    </script>
+</body>
+</html>
